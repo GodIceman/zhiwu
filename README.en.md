@@ -9,6 +9,7 @@
   </p>
   <p>
     <a href="https://godiceman.github.io/zhiwu/">Open Zhiwu 1.1.34</a> ·
+    <a href="https://github.com/GodIceman/zhiwu/releases/latest/download/zhiwu-android.apk">Download for Android (APK)</a> ·
     <a href="https://github.com/GodIceman/zhiwu/releases">Releases</a> ·
     <a href="CHANGELOG.md">Changelog</a>
   </p>
@@ -21,10 +22,10 @@
 Open [Zhiwu in your browser](https://godiceman.github.io/zhiwu/) and start with an empty collection or try the sample records.
 
 - **iPhone and iPad** — In Safari, choose **Share → Add to Home Screen**. Turn on **Open as Web App** if the option appears, then tap **Add**.
-- **Android** — In Chrome, open the **⋮** menu, choose **Add to Home screen**, and follow the installation prompt.
+- **Android** — Download and open the [Android APK](https://github.com/GodIceman/zhiwu/releases/latest/download/zhiwu-android.apk). If prompted, allow app installs from the current source. To add the web app to your home screen, open it in Chrome and choose **⋮ → Add to Home screen**.
 - **Desktop** — Use Zhiwu in your browser or install it from the address bar or menu in a browser that supports web app installation.
 
-The link above opens the installable web app (PWA). GitHub Releases contains version notes and source archives.
+Use the web app (PWA) in your browser or add it to your home screen. GitHub Releases contains the Android APK, version notes, and source archives.
 
 ## Why Zhiwu
 

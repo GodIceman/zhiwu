@@ -1,4 +1,4 @@
-import { ChevronDown, ExternalLink, MessageSquare, ShieldCheck } from 'lucide-react'
+import { ChevronDown, Download, ExternalLink, MessageSquare, ShieldCheck } from 'lucide-react'
 import { appVersion, downloadUrl, feedbackUrl } from '../lib/app-info'
 import './AboutSettings.css'
 
@@ -30,7 +30,7 @@ export function AboutSettings() {
         )}
         {downloadUrl && (
           <a className="about-settings-link" href={downloadUrl} target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={18} /><span>获取新版</span><ExternalLink size={16} />
+            <Download size={18} /><span>下载安卓版（APK）</span><ExternalLink size={16} />
           </a>
         )}
       </div>

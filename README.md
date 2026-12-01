@@ -9,6 +9,7 @@
   </p>
   <p>
     <a href="https://godiceman.github.io/zhiwu/">在线体验 1.1.34</a> ·
+    <a href="https://github.com/GodIceman/zhiwu/releases/latest/download/zhiwu-android.apk">下载安卓版（APK）</a> ·
     <a href="https://github.com/GodIceman/zhiwu/releases">版本发布</a> ·
     <a href="CHANGELOG.md">更新日志</a>
   </p>
@@ -21,10 +22,10 @@
 打开[知物网页版](https://godiceman.github.io/zhiwu/)即可开始，可以空白起步，也可以先看看示例。
 
 - **iPhone / iPad**：用 Safari 打开，选择「分享 → 添加到主屏幕」。如果看到「作为网页 App 打开」选项，打开它再点「添加」。
-- **Android**：用 Chrome 打开，选择「⋮ → 添加到主屏幕」，按提示安装。
+- **Android**：下载并打开[安卓版 APK](https://github.com/GodIceman/zhiwu/releases/latest/download/zhiwu-android.apk)。如果系统提示，按提示允许当前来源安装应用。也可以用 Chrome 打开网页版，选择「⋮ → 添加到主屏幕」。
 - **电脑**：直接在浏览器使用。Chrome 等支持安装网页应用的浏览器也可以从地址栏或菜单安装。
 
-这是可从浏览器安装的网页版（PWA）。当前体验入口是上面的网页链接，GitHub Release 提供版本说明与源码。
+网页版（PWA）可直接在浏览器使用或添加到主屏幕。GitHub Release 提供安卓安装包、版本说明与源码。
 
 ## 为什么做知物
 
