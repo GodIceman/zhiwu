@@ -8,7 +8,7 @@
     <a href="README.en.md">English</a>
   </p>
   <p>
-    <a href="https://godiceman.github.io/zhiwu/">在线体验</a> ·
+    <a href="https://godiceman.github.io/zhiwu/">在线体验 1.1.34</a> ·
     <a href="https://github.com/GodIceman/zhiwu/releases">版本发布</a> ·
     <a href="CHANGELOG.md">更新日志</a>
   </p>
@@ -16,11 +16,19 @@
 
 > 无需账号，没有后端。你的物品、费用和备注保存在当前设备中，并可随时导出。
 
+## 在线体验与安装
+
+打开[知物网页版](https://godiceman.github.io/zhiwu/)即可开始，可以空白起步，也可以先看看示例。
+
+- **iPhone / iPad**：用 Safari 打开，选择「分享 → 添加到主屏幕」。如果看到「作为网页 App 打开」选项，打开它再点「添加」。
+- **Android**：用 Chrome 打开，选择「⋮ → 添加到主屏幕」，按提示安装。
+- **电脑**：直接在浏览器使用。Chrome 等支持安装网页应用的浏览器也可以从地址栏或菜单安装。
+
+这是可从浏览器安装的网页版（PWA）。当前体验入口是上面的网页链接，GitHub Release 提供版本说明与源码。
+
 ## 为什么做知物
 
-消费记录通常止于付款，但一件物品真正的价值发生在之后：它陪伴了多久、使用得是否充分、每天实际花费多少。与此同时，数字订阅不断增加，我们却很难在同一个视角里理解实体物品与持续服务。
-
-知物用“时间 × 成本”重新组织个人消费记录，让物品和服务进入一条可以持续观察的时间线。
+知物把物品和订阅放在同一个时间视角里。你可以查看物品陪伴了多久、单件日均花费多少，也可以留意各项服务的费用和续费日期。
 
 <div align="center">
   <img src="docs/images/overview-items.png" width="31%" alt="物品价值总览" />
@@ -33,10 +41,9 @@
 - **物品价值**：记录购买金额和拥有日期，自动计算日均持有成本。
 - **订阅管理**：统一管理月付、年付、一次购买和免费服务。
 - **时间洞察**：通过拥有时长与续费日程，发现最值得关注的记录。
-- **清晰分类**：为常见物品和数字服务提供一致的手绘线性图标。
+- **清晰分类**：把物品分为数码、家居、穿戴、运动、日用五类，常见种类有专属图标，也可以添加自定义种类。
 - **本地优先**：数据保存在 IndexedDB，不上传个人消费记录。
 - **数据自主**：支持 JSON 备份恢复和 CSV 导出，不锁定用户数据。
-- **多端体验**：可作为 Web/PWA 使用，也可构建为 Android 应用。
 
 <div align="center">
   <img src="docs/images/add-item.png" width="31%" alt="新增物品" />
@@ -48,6 +55,8 @@
 
 知物不要求注册账号，也没有远程业务后端。应用数据默认仅存储在浏览器或 Android WebView 的本地数据库中。卸载应用、清除站点数据或更换设备前，请先导出 JSON 备份。
 
+示例会计入统计，可在设置中清空。服务折合月均和年均是参考值。续费日期可以在应用内查看。
+
 完整说明见[数据与隐私](docs/PRIVACY.md)。
 
 ## 本地运行
@@ -55,7 +64,7 @@
 需要 Node.js 22 或更高版本。
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -76,6 +85,8 @@ npm run build
 ```bash
 npm run android:sync
 ```
+
+iOS 原生工程可在 [iOS 验证分支](https://github.com/GodIceman/zhiwu/tree/verify/ios-1.1.34) 查看，目前处于模拟器验证阶段。
 
 ## 技术实现
 

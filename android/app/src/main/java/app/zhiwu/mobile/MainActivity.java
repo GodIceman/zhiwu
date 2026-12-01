@@ -2,15 +2,12 @@ package app.zhiwu.mobile;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.content.ContentResolver;
-import android.content.ContentValues;
+import android.app.Activity;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
-import android.provider.MediaStore;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -19,8 +16,6 @@ import android.webkit.JavascriptInterface;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
@@ -37,6 +32,8 @@ public class MainActivity extends BridgeActivity {
 
     private FrameLayout nativeSplashView;
     private boolean nativeSplashHidden = false;
+    private static final int CREATE_EXPORT_REQUEST = 601;
+    private String pendingExportText;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -193,12 +190,47 @@ public class MainActivity extends BridgeActivity {
         public void saveTextFile(String filename, String text, String mimeType) {
             runOnUiThread(() -> {
                 try {
-                    String location = saveTextToDownloads(filename, text, normalizeMimeType(mimeType));
-                    dispatchExportResult(true, "已保存到：" + location);
+                    if (pendingExportText != null) {
+                        dispatchExportResult(false, "请先完成当前导出");
+                        return;
+                    }
+                    pendingExportText = text == null ? "" : text;
+                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                    intent.addCategory(Intent.CATEGORY_OPENABLE);
+                    intent.setType(normalizeMimeType(mimeType));
+                    intent.putExtra(Intent.EXTRA_TITLE, filename == null ? "zhiwu-export.txt" : filename);
+                    startActivityForResult(intent, CREATE_EXPORT_REQUEST);
                 } catch (Exception error) {
+                    pendingExportText = null;
                     dispatchExportResult(false, "导出失败，请稍后重试");
                 }
             });
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != CREATE_EXPORT_REQUEST) return;
+
+        String text = pendingExportText;
+        pendingExportText = null;
+        if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
+            dispatchExportResult(false, "已取消导出");
+            return;
+        }
+        if (text == null) {
+            dispatchExportResult(false, "导出中断，请重新导出");
+            return;
+        }
+        try {
+            try (OutputStream output = getContentResolver().openOutputStream(data.getData(), "wt")) {
+                if (output == null) throw new IllegalStateException("Cannot open export file");
+                output.write(text.getBytes(StandardCharsets.UTF_8));
+            }
+            dispatchExportResult(true, "文件已保存，请妥善保管");
+        } catch (Exception error) {
+            dispatchExportResult(false, "导出失败，请检查保存位置后重试");
         }
     }
 
@@ -220,56 +252,4 @@ public class MainActivity extends BridgeActivity {
         return mimeType.split(";")[0].trim();
     }
 
-    private String saveTextToDownloads(String filename, String text, String mimeType) throws Exception {
-        String safeFilename = filename == null || filename.trim().isEmpty()
-            ? "zhiwu-export.txt"
-            : filename.replaceAll("[\\\\/:*?\"<>|]", "_");
-        byte[] bytes = text == null
-            ? new byte[0]
-            : text.getBytes(StandardCharsets.UTF_8);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ContentValues values = new ContentValues();
-            values.put(MediaStore.Downloads.DISPLAY_NAME, safeFilename);
-            values.put(MediaStore.Downloads.MIME_TYPE, mimeType);
-            values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
-            values.put(MediaStore.Downloads.IS_PENDING, 1);
-
-            ContentResolver resolver = getContentResolver();
-            Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-            if (uri == null) {
-                throw new IllegalStateException("Cannot create download file");
-            }
-
-            try (OutputStream output = resolver.openOutputStream(uri)) {
-                if (output == null) {
-                    throw new IllegalStateException("Cannot open download file");
-                }
-                output.write(bytes);
-            }
-
-            values.clear();
-            values.put(MediaStore.Downloads.IS_PENDING, 0);
-            resolver.update(uri, values, null, null);
-            return Environment.DIRECTORY_DOWNLOADS + "/" + safeFilename;
-        }
-
-        File directory = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-        if (directory == null && getFilesDir() != null) {
-            directory = getFilesDir();
-        }
-        if (directory == null) {
-            throw new IllegalStateException("No writable directory");
-        }
-        if (!directory.exists() && !directory.mkdirs()) {
-            throw new IllegalStateException("Cannot create export directory");
-        }
-
-        File outputFile = new File(directory, safeFilename);
-        try (FileOutputStream output = new FileOutputStream(outputFile)) {
-            output.write(bytes);
-        }
-
-        return outputFile.getAbsolutePath();
-    }
 }

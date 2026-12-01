@@ -26,16 +26,8 @@ async function screenshot(name) {
 
 try {
   await page.goto(baseUrl, { waitUntil: 'networkidle' })
-  await page.evaluate(async () => {
-    await new Promise((resolve) => {
-      const request = indexedDB.deleteDatabase('zhiwu-db')
-      request.onsuccess = () => resolve(undefined)
-      request.onerror = () => resolve(undefined)
-      request.onblocked = () => resolve(undefined)
-    })
-  })
-  await page.reload({ waitUntil: 'networkidle' })
-  await page.getByRole('navigation', { name: '主导航' }).waitFor()
+  await page.getByRole('button', { name: '看看示例' }).click()
+  await page.getByText('含示例数据，已计入统计').waitFor()
 
   await screenshot('overview-items.png')
 

@@ -8,7 +8,7 @@
     <a href="README.en.md">English</a>
   </p>
   <p>
-    <a href="https://godiceman.github.io/zhiwu/">Live Demo</a> ·
+    <a href="https://godiceman.github.io/zhiwu/">Open Zhiwu 1.1.34</a> ·
     <a href="https://github.com/GodIceman/zhiwu/releases">Releases</a> ·
     <a href="CHANGELOG.md">Changelog</a>
   </p>
@@ -16,11 +16,19 @@
 
 > No account and no backend. Your belongings, costs, and notes stay on your device and remain exportable.
 
+## Use or install Zhiwu
+
+Open [Zhiwu in your browser](https://godiceman.github.io/zhiwu/) and start with an empty collection or try the sample records.
+
+- **iPhone and iPad** — In Safari, choose **Share → Add to Home Screen**. Turn on **Open as Web App** if the option appears, then tap **Add**.
+- **Android** — In Chrome, open the **⋮** menu, choose **Add to Home screen**, and follow the installation prompt.
+- **Desktop** — Use Zhiwu in your browser or install it from the address bar or menu in a browser that supports web app installation.
+
+The link above opens the installable web app (PWA). GitHub Releases contains version notes and source archives.
+
 ## Why Zhiwu
 
-Most spending records end at checkout, while the real value of a purchase unfolds afterwards: how long it stays useful, how often it is used, and what it actually costs per day. Digital subscriptions add another recurring layer that rarely appears alongside physical belongings.
-
-Zhiwu brings both into one time-and-cost view, making personal spending easier to understand over time.
+Zhiwu gives belongings and subscriptions a shared timeline. See how long you've owned an item, what it has cost per day, and when each subscription renews.
 
 <div align="center">
   <img src="docs/images/overview-items.png" width="31%" alt="Belongings overview" />
@@ -33,10 +41,9 @@ Zhiwu brings both into one time-and-cost view, making personal spending easier t
 - **Belonging value** — Calculate daily holding cost from price and ownership time.
 - **Subscription tracking** — Manage monthly, annual, one-time, and free services together.
 - **Time-based insight** — See ownership duration and upcoming renewals at a glance.
-- **A coherent visual system** — Purpose-built line icons for physical and digital categories.
+- **Item categories** — Organize belongings into electronics, home, wearables, sports, and daily essentials. Common items have their own icons, and you can add custom item types.
 - **Local first** — Personal records stay in IndexedDB instead of being uploaded.
 - **Portable data** — Back up and restore JSON or export CSV at any time.
-- **Web and Android** — Use Zhiwu as a PWA or build the Capacitor Android app.
 
 <div align="center">
   <img src="docs/images/add-item.png" width="31%" alt="Add a belonging" />
@@ -48,6 +55,8 @@ Zhiwu brings both into one time-and-cost view, making personal spending easier t
 
 Zhiwu has no account system or remote application backend. Records are stored in the browser or Android WebView database. Export a JSON backup before uninstalling the app, clearing site data, or moving to another device.
 
+Sample records count toward totals and can be cleared in Settings. Monthly and yearly estimates are for reference. Open the app to check upcoming renewal dates.
+
 Read the full [data and privacy note](docs/PRIVACY.md).
 
 ## Run locally
@@ -55,7 +64,7 @@ Read the full [data and privacy note](docs/PRIVACY.md).
 Node.js 22 or later is recommended.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -76,6 +85,8 @@ Sync the Android project:
 ```bash
 npm run android:sync
 ```
+
+The native iOS project is available on the [iOS validation branch](https://github.com/GodIceman/zhiwu/tree/verify/ios-1.1.34) for simulator testing.
 
 ## Built with
 
